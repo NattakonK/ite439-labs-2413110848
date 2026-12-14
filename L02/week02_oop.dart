@@ -1,6 +1,6 @@
 // ============================================================
 // L02 · Lab ส่วนที่ 1 — OOP ใน Dart (L02/week02_oop.dart)
-// ชื่อ-สกุล: ______________________  รหัสนักศึกษา: ____________
+// ชื่อ-สกุล: นัฐกร ขุนพิลึก  รหัสนักศึกษา: 2413110848
 // ============================================================
 //
 // รันใน terminal ของ VS Code (โฟลเดอร์นอกสุดของ repo):
@@ -14,6 +14,8 @@
 //   ทำข้อนั้นเสร็จแล้ว ลากเลือกเฉพาะบรรทัดโค้ดใต้หัว ===== ของข้อนั้น (เริ่มที่ print('--- ข้อ ...') › กด Ctrl + /
 //   เครื่องหมาย // หน้าบรรทัดจะหายไป แล้วรัน · เลือกผิดจนขึ้นเส้นแดง กด Ctrl + Z ย้อนกลับ
 
+import 'dart:io';
+
 void main() {
   // ===== ข้อ 1 =====
   print('--- ข้อ 1 ---');
@@ -22,29 +24,29 @@ void main() {
   // ควรได้: Product(p1) เมาส์ไร้สาย 590.00 บาท
 
   // ===== ข้อ 2 — ทำข้อ 2 เสร็จแล้ว เลือก 6 บรรทัดข้างล่าง (print('--- ข้อ 2 ---') ถึง ส่งฟรี) › Ctrl + / =====
-  // print('--- ข้อ 2 ---');
-  // final laptop = Product(id: 'p2', name: 'แล็ปท็อป', price: 32900, stock: 3);
-  // print(laptop.isInStock);        // true
-  // print(mouse.isInStock);         // false  (stock ไม่ได้ใส่ ค่าเริ่มต้นคือ 0)
-  // print(mouse.shippingLabel());   // ค่าส่ง 50 บาท
-  // print(laptop.shippingLabel());  // ส่งฟรี
+  print('--- ข้อ 2 ---');
+  final laptop = Product(id: 'p2', name: 'แล็ปท็อป', price: 32900, stock: 3);
+  print(laptop.isInStock);        // true
+  print(mouse.isInStock);         // false  (stock ไม่ได้ใส่ ค่าเริ่มต้นคือ 0)
+  print(mouse.shippingLabel());   // ค่าส่ง 50 บาท
+  print(laptop.shippingLabel());  // ส่งฟรี
 
   // ===== ข้อ 3 — ทำข้อ 3 เสร็จแล้ว เลือกตั้งแต่ print('--- ข้อ 3 ---') ถึง } (13 บรรทัด) › Ctrl + / =====
   //   ควรได้: true / เมาส์ไร้สาย → ค่าส่ง 50 บาท / แล็ปท็อป → ส่งฟรี /
   //           เรียน Flutter ใน 14 สัปดาห์ → ส่งฟรีทุกกรณี (หนังสือ)
-  // print('--- ข้อ 3 ---');
-  // final book = Book(
-  //   id: 'b1',
-  //   name: 'เรียน Flutter ใน 14 สัปดาห์',
-  //   price: 450,
-  //   stock: 10,
-  //   author: 'สมชาย',
-  // );
-  // print(book.isInStock);          // true  (สืบทอดมาจาก Product)
-  // final cart = <Product>[mouse, laptop, book];
-  // for (final item in cart) {
-  //   print('${item.name} → ${item.shippingLabel()}');
-  // }
+  print('--- ข้อ 3 ---');
+  final book = Book(
+  id: 'b1',
+  name: 'เรียน Flutter ใน 14 สัปดาห์',
+  price: 450,
+  stock: 10,
+  author: 'สมชาย',
+  );
+  print(book.isInStock);          // true  (สืบทอดมาจาก Product)
+  final cart = <Product>[mouse, laptop, book];
+  for (final item in cart) {
+  print('${item.name} → ${item.shippingLabel()}');
+  }
 }
 
 // ------------------------------------------------------------
@@ -64,8 +66,18 @@ void main() {
 // ------------------------------------------------------------
 class Product {
   // TODO ข้อ 1: ประกาศ field ทั้ง 4 ตัว (ใช้ final)
+  final String id;
+  final String name;
+  final double price;
+  final int stock;
 
   // TODO ข้อ 1: เขียน constructor แบบ named parameter
+  Product({
+    required this.id,
+    required this.name,
+    required this.price,
+    this.stock = 0,
+  });
 
   // ------------------------------------------------------------
   // ข้อ 2 — getter 1 ตัว + method 1 ตัว
@@ -82,10 +94,14 @@ class Product {
   // ติดเกิน 5 นาที: เปิด L02/README.md หัวข้อ 6 ใช้ prompt ข้อ 2 ถาม AI ให้อธิบาย (ห้ามขอโค้ดทั้งข้อ)
   // ------------------------------------------------------------
   // TODO ข้อ 2: เขียน getter isInStock
-
+  bool get isInStock => stock > 0;
   // TODO ข้อ 2: เขียน method shippingLabel()
-
+  String shippingLabel(){
+    return price >= 1000 ? 'ส่งฟรี' : 'ค่าส่ง 50 บาท';
+  }
   // TODO ข้อ 1: override toString()
+  @override
+  String toString() => 'Product($id) $name ${price.toStringAsFixed(2)} บาท';
 }
 
 // ------------------------------------------------------------
@@ -104,6 +120,14 @@ class Product {
 //
 // ขั้นแรก: เลือก 3 บรรทัดข้างล่างนี้ › Ctrl + / ให้ // หายไป แล้วเขียนต่อแทน // TODO
 // ------------------------------------------------------------
-// class Book extends Product {
+class Book extends Product {
 //   // TODO ข้อ 3
-// }
+  final String author;
+  Book({
+    required super.id, required super.name, required super.price,
+    super.stock, required this.author,});
+
+  @override
+  String shippingLabel() => 'ส่งฟรีทุกกรณี (หนังสือ)';
+
+}

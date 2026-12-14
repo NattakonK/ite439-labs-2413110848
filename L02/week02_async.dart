@@ -1,6 +1,6 @@
 // ============================================================
 // L02 · Lab ส่วนที่ 2 — Future และ async / await (L02/week02_async.dart)
-// ชื่อ-สกุล: ______________________  รหัสนักศึกษา: ____________
+// ชื่อ-สกุล: นัฐกร ขุนพิลึก  รหัสนักศึกษา: 2413110848
 // ============================================================
 //
 // รันใน terminal ของ VS Code (โฟลเดอร์นอกสุดของ repo):
@@ -10,6 +10,10 @@
 // ส่วนนี้มี 2 ข้อ ทุกคนต้องทำ
 //
 // ห้ามแก้ main() · สังเกตลำดับบรรทัดที่ print ออกมาให้ดี — ข้อสอบปลายภาคจะถามเรื่องนี้
+
+import 'dart:math';
+
+import 'practice/02_future.dart';
 
 void main() async {
   print('--- ข้อ 4 ---');
@@ -36,7 +40,8 @@ void main() async {
 // ------------------------------------------------------------
 Future<List<String>> fetchProductNames() async {
   // TODO ข้อ 4
-  return [];
+  await Future.delayed(const Duration(seconds: 2));
+  return ['เมาส์ไร้สาย', 'แล็ปท็อป', 'คีย์บอร์ด'];
 }
 
 // ------------------------------------------------------------
@@ -57,5 +62,13 @@ Future<List<String>> fetchProductNames() async {
 // ------------------------------------------------------------
 Future<String> safeFetch({required bool shouldFail}) async {
   // TODO ข้อ 5
-  return '';
+  try{
+    if(shouldFail){
+      throw Exception('เครือข่ายขัดข้อง');
+    }
+    final item = await fetchNames();
+    return 'โหลดสำเร็จ: ${item.length} รายการ';
+  }catch(e){
+    return 'โหลดไม่สำเร็จ: $e';
+  }
 }
